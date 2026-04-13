@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Backend Connection Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        button { padding: 10px 20px; margin: 10px; }
+        .success { color: green; }
+        .error { color: red; }
+        pre { background: #f5f5f5; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Backend Connection Test</h1>
+    <p>This page tests if your backend is running and accessible.</p>
+    
+    <button onclick="testHealth()">Test /health Endpoint</button>
+    <button onclick="testPredict()">Test /predict Endpoint</button>
+    
+    <div id="result"></div>
+    
+    <script>
+        async function testHealth() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<p>Testing /health...</p>';
+            
+            try {
+                const res = await fetch('http://localhost:8000/health');
+                const data = await res.json();
+                resultDiv.innerHTML = `
+                    <h2 class="success">✓ Health Check Passed!</h2>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <h2 class="error">✗ Health Check Failed</h2>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                    <p><strong>Possible causes:</strong></p>
+                    <ul>
+                        <li>Backend is not running - check the Backend API Server window</li>
+                        <li>Backend is on a different port</li>
+                        <li>Firewall is blocking the connection</li>
+                    </ul>
+                `;
+            }
+        }
+        
+        async function testPredict() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<p>Testing /predict...</p>';
+            
+            try {
+                const res = await fetch('http://localhost:8000/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ texts: ['This is a test message'] })
+                });
+                
+                if (!res.ok) {
+                    const errorText = await res.text();
+                    throw new Error(`HTTP ${res.status}: ${errorText}`);
+                }
+                
+                const data = await res.json();
+                resultDiv.innerHTML = `
+                    <h2 class="success">✓ Predict Endpoint Works!</h2>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <h2 class="error">✗ Predict Endpoint Failed</h2>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                    <p><strong>Check:</strong></p>
+                    <ul>
+                        <li>Backend console for error messages</li>
+                        <li>Browser console (F12) for CORS errors</li>
+                    </ul>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
+

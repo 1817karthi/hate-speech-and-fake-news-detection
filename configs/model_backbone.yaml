@@ -1,0 +1,7 @@
+model_name: "roberta-large"
+max_length: 256
+use_deberta: false
+gradient_checkpointing: true
+mixed_precision: true
+
+

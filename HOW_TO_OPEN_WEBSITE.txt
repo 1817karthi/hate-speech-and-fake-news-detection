@@ -1,0 +1,58 @@
+========================================
+HOW TO OPEN THE WEBSITE
+========================================
+
+EASIEST WAY - Just Double-Click:
+
+1. Double-click "START_HERE.bat" 
+   OR
+   Double-click "Open Website.bat"
+
+2. Wait 10-15 seconds
+
+3. Your browser will open automatically to:
+   http://localhost:5173
+
+That's it! The website is now running.
+
+========================================
+WHAT HAPPENS:
+========================================
+
+- Two windows will open:
+  * Backend API Server (keep it running)
+  * Frontend React App (keep it running)
+
+- Your browser opens automatically
+
+- You can now use the website!
+
+========================================
+TO STOP THE WEBSITE:
+========================================
+
+Close the two windows:
+- Backend API Server window
+- Frontend React App window
+
+Or press Ctrl+C in each window.
+
+========================================
+IF IT DOESN'T WORK:
+========================================
+
+First time setup (only needed once):
+
+1. Open PowerShell in this folder
+2. Run: python -m venv .venv
+3. Run: .\.venv\Scripts\activate
+4. Run: cd backend
+5. Run: pip install -r requirements.txt
+6. Run: cd ..\frontend
+7. Run: npm install
+8. Run: cd ..
+
+Then try "Open Website.bat" again.
+
+========================================
+

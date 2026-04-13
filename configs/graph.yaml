@@ -1,0 +1,16 @@
+similarity:
+  cosine_threshold: 0.75
+  max_neighbors_per_post: 20
+  batch_size: 512
+
+nodes:
+  post_dim: 1024
+  user_dim: 64
+  hashtag_dim: 64
+  keyword_dim: 64
+
+paths:
+  unified_dataset: "data/processed/unified_dataset.parquet"
+  graph_artifacts: "data/graph/graph.pt"
+
+

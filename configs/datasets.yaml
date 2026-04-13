@@ -1,0 +1,28 @@
+hate_speech:
+  hasoc:
+    path: "data/raw/HASOC/hasoc.csv"
+    text_column: "text"
+    label_column: "label"
+  davidson:
+    path: "data/raw/Davidson/davidson.csv"
+    text_column: "text"
+    label_column: "class"
+  hatebase:
+    path: "data/raw/Hatebase/hatebase.csv"
+    text_column: "text"
+    label_column: "label"
+
+fake_news:
+  liar:
+    path: "data/raw/LIAR/liar.csv"
+    text_column: "text"
+    label_column: "label"
+  fakenewsnet:
+    path: "data/raw/FakeNewsNet/fakenewsnet.csv"
+    text_column: "text"
+    label_column: "label"
+
+output:
+  unified_path: "data/processed/unified_dataset.parquet"
+  samples_dir: "data/samples"
+
