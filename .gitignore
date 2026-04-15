@@ -1,5 +1,7 @@
 data/
-models/
+/models/
+!backend/src/models/
+!backend/src/models/**
 **/__pycache__/
 *.pyc
 .env
