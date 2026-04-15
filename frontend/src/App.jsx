@@ -6,19 +6,20 @@ import "./App.css";
 
 export default function App() {
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState(null);
+  const [results, setResults] = useState([]);
   const [error, setError] = useState(null);
 
-  const handleSubmit = async (text) => {
+  const handleSubmit = async (texts) => {
     setLoading(true);
     setError(null);
     try {
-      console.log("Submitting text:", text);
-      const data = await predict([text]);
+      console.log("Submitting texts:", texts);
+      const data = await predict(texts);
       console.log("Received data:", data);
       if (data && data.results && data.results.length > 0) {
-        setResult(data.results[0]);
+        setResults(data.results);
       } else {
+        setResults([]);
         setError("Backend returned empty response. Check backend console for errors.");
       }
     } catch (e) {
@@ -70,9 +71,11 @@ export default function App() {
             )}
           </section>
 
-          {result && (
+          {results.length > 0 && (
             <section className="results-section">
-              <PredictionResult result={result} />
+              {results.map((item, idx) => (
+                <PredictionResult key={`${idx}-${item.text.slice(0, 12)}`} result={item} index={idx + 1} />
+              ))}
             </section>
           )}
         </div>

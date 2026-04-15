@@ -1,6 +1,6 @@
 import "./PredictionResult.css";
 
-export default function PredictionResult({ result }) {
+export default function PredictionResult({ result, index }) {
   if (!result) return null;
 
   const { text, hate_prob, fake_prob, hate_label, fake_label, explanation } = result;
@@ -48,7 +48,7 @@ export default function PredictionResult({ result }) {
   return (
     <div className="prediction-result">
       <div className="result-header">
-        <h2>Analysis Results</h2>
+        <h2>{index ? `Analysis Result #${index}` : "Analysis Results"}</h2>
         <p className="result-subtitle">AI-powered classification with confidence scores</p>
       </div>
 
